@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Random User // Home</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./index.css">
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+	<script src="./index.js" defer></script>
+</head>
+
+<body>
+	<nav class="navbar navbar-expand-md navbar-dark tech-navbar sticky-top">
+		<div class="container">
+			<a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="./index.html">
+				<span class="brand-pulse"></span>
+				<span>Random User</span>
+			</a>
+
+			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+				aria-controls="mainNavbar" aria-expanded="false" aria-label="Apri menu di navigazione">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="mainNavbar">
+				<ul class="navbar-nav ms-auto align-items-md-center gap-1 gap-md-2 pt-2 pt-md-0">
+					<li class="nav-item">
+						<a class="nav-link active px-3 py-2 rounded-pill" href="./index.html">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link px-3 py-2 rounded-pill d-inline-flex align-items-center gap-2" href="./photos.html">
+							<span>Foto</span>
+							<span class="badge rounded-pill badge-amethyst" id="navPhotosCountBadge">100</span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link px-3 py-2 rounded-pill" href="./contacts.html">Contatti</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="filter-tab-wrapper">
+		<button type="button" class="filter-pull-tab" id="openFiltersTabBtn" aria-expanded="false" aria-controls="filtersCollapse">
+			<span>Filtri</span>
+			<i class="bi bi-chevron-down" id="filterChevronIcon"></i>
+		</button>
+	</div>
+
+	<div class="container mt-2">
+		<div class="collapse" id="filtersCollapse">
+			<div class="filters-drawer">
+				<div class="p-3 p-md-4">
+					<div class="row g-3 g-md-4 align-items-center">
+						<div class="col-md-4">
+							<div class="d-flex justify-content-between align-items-center mb-1">
+								<label for="resultsRange" class="form-label fw-semibold mb-0">Numero Utenti</label>
+								<span class="badge badge-amethyst fs-6" id="resultsValue">10</span>
+							</div>
+							<input type="range" class="form-range" id="resultsRange" min="1" max="50" value="10">
+							<div class="d-flex justify-content-between text-lilac-muted small">
+								<span>1</span>
+								<span>25</span>
+								<span>50</span>
+							</div>
+						</div>
+
+						<div class="col-md-3">
+							<label class="form-label fw-semibold d-block mb-2">Genere</label>
+							<div class="btn-group w-100" role="group" aria-label="Filtro genere">
+								<input type="radio" class="btn-check" name="genderRadio" id="genderAll" value="" checked>
+								<label class="btn btn-outline-lilac btn-sm" for="genderAll">Tutti</label>
+
+								<input type="radio" class="btn-check" name="genderRadio" id="genderMale" value="male">
+								<label class="btn btn-outline-lilac btn-sm" for="genderMale">Uomini</label>
+
+								<input type="radio" class="btn-check" name="genderRadio" id="genderFemale" value="female">
+								<label class="btn btn-outline-lilac btn-sm" for="genderFemale">Donne</label>
+							</div>
+						</div>
+
+						<div class="col-md-3">
+							<label class="form-label fw-semibold d-block mb-2">Nazionalità</label>
+							<div class="row g-1" id="natCheckboxes">
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="BR" id="natBR">
+										<label class="form-check-label" for="natBR">Brasile</label>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="DE" id="natDE">
+										<label class="form-check-label" for="natDE">Germania</label>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="ES" id="natES">
+										<label class="form-check-label" for="natES">Spagna</label>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="FR" id="natFR">
+										<label class="form-check-label" for="natFR">Francia</label>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="GB" id="natGB">
+										<label class="form-check-label" for="natGB">Regno Unito</label>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="form-check small">
+										<input class="form-check-input nat-check" type="checkbox" value="US" id="natUS">
+										<label class="form-check-label" for="natUS">Stati Uniti</label>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-2 text-md-end">
+							<button type="button" class="btn btn-amethyst w-100 py-2" id="genUsersBtn">
+								<i class="bi bi-stars me-1"></i> Genera Utenti
+							</button>
+							<div class="mt-2 d-none" id="resetFiltersWrapper">
+								<button type="button" class="reset-filters-link" id="resetFiltersBtn">
+									Azzera filtri
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<button type="button" class="filters-close-tab-btn" id="closeFiltersTabBtn" title="Chiudi filtri">
+					<i class="bi bi-chevron-up"></i>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<main class="container">
+		<div class="cards-arena">
+			<div class="cards-stage" id="cardsStage">
+				<div class="card-stack-column" id="stackColumn">
+					<div class="deck-pile" id="cardStackPile" role="button" tabindex="0" aria-label="Rivela utente dal mazzo">
+						<div class="deck-layer deck-under-2 d-none" id="deckUnder2"></div>
+						<div class="deck-layer deck-under-1 d-none" id="deckUnder1"></div>
+						<div class="deck-layer deck-layer-3"></div>
+						<div class="deck-layer deck-layer-2"></div>
+						<div class="deck-layer deck-layer-top">
+							<span class="badge badge-amethyst mb-2" id="stackRemainingBadge">10 carte</span>
+							<p class="fw-bold fs-5 mb-1 position-relative" id="stackPromptText">Clicca per rivelare l'utente</p>
+							<small class="text-lilac-muted position-relative" id="stackSubText">Tocca la prima carta</small>
+						</div>
+					</div>
+
+					<button type="button" class="btn btn-outline-lilac rounded-pill px-4 py-2 fw-semibold" id="generateNewUsersBtn">
+						<i class="bi bi-arrow-repeat me-1"></i> Genera nuovi utenti
+					</button>
+				</div>
+
+				<div class="card-viewer-column d-none" id="revealedCardColumn">
+					<div class="flip-card-scene" id="revealedCardScene" tabindex="0" aria-label="Carta utente">
+						<div class="flip-card-inner" id="flipCardInner">
+							<div class="flip-card-face d-flex flex-column justify-content-start text-center">
+								<div class="user-card-banner d-flex justify-content-between align-items-start p-3">
+									<span class="badge badge-void" id="cardNatBadge">-</span>
+									<span class="badge badge-amethyst" id="cardIndexBadge">1 / 10</span>
+								</div>
+								<div>
+									<img id="cardUserAvatar" src="" alt="Avatar utente" class="user-card-avatar">
+									<div class="px-3 pt-3 pb-4">
+										<small class="text-lilac-muted d-block" style="font-size: 0.72rem;">NOME UTENTE</small>
+										<h2 class="h5 fw-bold mt-1 mb-2" id="cardUserName">-</h2>
+										<span class="badge badge-void" id="cardUserGender">-</span>
+											<small class="flip-hint text-lilac-muted mt-2">Tocca la carta per girarla</small>
+									</div>
+								</div>
+							</div>
+
+							<div class="flip-card-face flip-card-back">
+								<div class="d-flex justify-content-between align-items-center border-bottom pb-2" style="border-color: var(--bordo-tenue) !important;">
+									<span class="fw-bold small" style="color: var(--magenta);">INFO UTENTE</span>
+									<span class="flip-hint text-lilac-muted" style="font-size: 0.68rem;">tocca fuori dai dati per girare</span>
+									<i class="bi bi-arrow-left-right text-lilac-muted small"></i>
+								</div>
+
+								<div class="d-flex flex-column gap-2 my-auto py-2 small" id="userInfosList">
+									<div class="info-row-item" data-copy-target="infoEmail">
+										<div class="d-flex justify-content-between align-items-center">
+											<span class="text-lilac-muted" style="font-size: 0.68rem;">E-MAIL</span>
+											<span class="info-copy-hint">copia</span>
+										</div>
+										<span class="text-break fw-medium d-block" id="infoEmail">-</span>
+									</div>
+									<div class="info-row-item" data-copy-target="infoDob">
+										<div class="d-flex justify-content-between align-items-center">
+											<span class="text-lilac-muted" style="font-size: 0.68rem;">ETÀ E NASCITA</span>
+											<span class="info-copy-hint">copia</span>
+										</div>
+										<span class="fw-medium d-block" id="infoDob">-</span>
+									</div>
+									<div class="info-row-item" data-copy-target="infoLocation">
+										<div class="d-flex justify-content-between align-items-center">
+											<span class="text-lilac-muted" style="font-size: 0.68rem;">INDIRIZZO</span>
+											<span class="info-copy-hint">copia</span>
+										</div>
+										<span class="text-break fw-medium d-block" id="infoLocation">-</span>
+									</div>
+									<div class="info-row-item" data-copy-target="infoPhoneLogin">
+										<div class="d-flex justify-content-between align-items-center">
+											<span class="text-lilac-muted" style="font-size: 0.68rem;">TELEFONO E ACCESSO</span>
+											<span class="info-copy-hint">copia</span>
+										</div>
+										<span class="text-break fw-medium d-block" id="infoPhoneLogin">-</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card-nav">
+						<button type="button" class="btn btn-outline-lilac btn-sm rounded-pill px-3" id="prevUserBtn" aria-label="Utente precedente" disabled>
+							<i class="bi bi-chevron-left me-1"></i> Precedente
+						</button>
+						<button type="button" class="btn btn-outline-lilac btn-sm rounded-pill px-3" id="nextUserBtn" aria-label="Utente successivo">
+							Successivo <i class="bi bi-chevron-right ms-1"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer class="tech-footer py-3">
+		<div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+			<span>Random User • Calvo Rebecca</span>
+			<div class="d-flex gap-3">
+				<a href="./index.html" class="text-decoration-none text-lilac-muted">Home</a>
+				<a href="./photos.html" class="text-decoration-none text-lilac-muted">Foto</a>
+				<a href="./contacts.html" class="text-decoration-none text-lilac-muted">Contatti</a>
+			</div>
+		</div>
+		<div class="container text-center small mt-2">
+			<span>Crediti: dati e foto forniti da <a href="https://randomuser.me" target="_blank" rel="noopener noreferrer" class="text-lilac-muted">randomuser.me</a></span>
+		</div>
+	</footer>
+</body>
+
+</html>
